@@ -35,6 +35,7 @@ button:disabled{opacity:.35;cursor:default}
 .swipe::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
 .slide h3{font-family:var(--font);font-weight:600;font-size:23px;padding:12px 20px}
+.teller{margin-left:auto;align-self:center;padding:0 10px;color:var(--muted);font-size:13px;font-weight:600}
 .zoek{display:block;margin:12px 16px 16px;text-align:center}
 .nav{display:flex;justify-content:space-between;margin-top:12px;max-width:900px}
 .tabel{padding:0 16px 16px}
@@ -60,145 +61,20 @@ select{font:inherit;color:var(--ink);background:var(--elev);border:1px solid var
 const autos = [{"naam": "Opel Grandland Electric", "map": "opel-grandland", "versies": [{"naam": "97kWh Business Edition", "bijtelling": 274, "prijs": 45899, "km": 692}, {"naam": "97kWh Edition", "bijtelling": 274, "prijs": 45899, "km": 692}, {"naam": "73kWh Business Edition", "bijtelling": 240, "prijs": 40899, "km": 521}, {"naam": "73kWh Edition", "bijtelling": 240, "prijs": 40899, "km": 521}, {"naam": "73kWh GS", "bijtelling": 271, "prijs": 45399, "km": 519}, {"naam": "73kWh AWD Business Edition", "bijtelling": 264, "prijs": 44399, "km": 488}]}, {"naam": "Citroën ë-C5 Aircross", "map": "citroen-e-c5-aircross", "versies": [{"naam": "Long Range Business", "bijtelling": 271, "prijs": 45490, "km": 679}, {"naam": "Comfort Range You", "bijtelling": 224, "prijs": 38490, "km": 520}, {"naam": "Comfort Range Plus", "bijtelling": 244, "prijs": 41490, "km": 519}, {"naam": "Comfort Range Business", "bijtelling": 234, "prijs": 39990, "km": 519}, {"naam": "Comfort Range Max", "bijtelling": 265, "prijs": 44490, "km": 519}, {"naam": "Comfort Range Emeraude", "bijtelling": 258, "prijs": 43490, "km": 518}]}, {"naam": "DS N°7", "map": "ds-n7", "versies": [{"naam": "FWD 230pk", "bijtelling": 274, "prijs": 45900, "km": 543}]}, {"naam": "Peugeot e-3008", "map": "peugeot-e-3008", "versies": [{"naam": "Style 73kWh 210", "bijtelling": 240, "prijs": 40890, "km": 526}, {"naam": "Allure Plus 73kWh 210", "bijtelling": 255, "prijs": 43050, "km": 526}]}, {"naam": "Leapmotor C10", "map": "leapmotor-c10", "versies": [{"naam": "Promax 81.9kWh Design", "bijtelling": 254, "prijs": 42945, "km": 510}, {"naam": "Promax AWD 81.9kWh Design", "bijtelling": 271, "prijs": 45445, "km": 510}, {"naam": "69.9kWh Life", "bijtelling": 230, "prijs": 39445, "km": 420}, {"naam": "69.9kWh Design", "bijtelling": 241, "prijs": 40945, "km": 420}]}, {"naam": "Jeep Compass", "map": "jeep-compass", "versies": [{"naam": "Full Electric Altitude", "bijtelling": 247, "prijs": 41895, "km": 500}, {"naam": "Full Electric Summit", "bijtelling": 267, "prijs": 44895, "km": 500}, {"naam": "Full Electric First Edition", "bijtelling": 261, "prijs": 43895, "km": 477}]}, {"naam": "Peugeot e-408", "map": "peugeot-e-408", "versies": [{"naam": "Allure Plus 58kWh 210", "bijtelling": 240, "prijs": 40850, "km": 456}, {"naam": "GT Plus 58kWh 210", "bijtelling": 264, "prijs": 44400, "km": 456}]}, {"naam": "DS N°4", "map": "ds-n4", "versies": [{"naam": "E-Tense Pallas", "bijtelling": 249, "prijs": 42240, "km": 450}, {"naam": "E-Tense Performance Line", "bijtelling": 255, "prijs": 43140, "km": 450}, {"naam": "E-Tense Ligne Business", "bijtelling": 234, "prijs": 39990, "km": 450}]}, {"naam": "Peugeot e-308 SW", "map": "peugeot-e-308-sw", "versies": [{"naam": "Style 58kWh 156", "bijtelling": 219, "prijs": 37700, "km": 444}, {"naam": "Business 58kWh 156", "bijtelling": 225, "prijs": 38700, "km": 444}, {"naam": "Allure Plus 58kWh 156", "bijtelling": 237, "prijs": 40350, "km": 444}, {"naam": "GT Plus 58kWh 156", "bijtelling": 250, "prijs": 42400, "km": 444}]}, {"naam": "Leapmotor B10", "map": "leapmotor-b10", "versies": [{"naam": "67.1kWh ProMax Design", "bijtelling": 190, "prijs": 33500, "km": 434}, {"naam": "60.8kWh Pro Life", "bijtelling": 158, "prijs": 28500, "km": 390}]}, {"naam": "Alfa Romeo Junior", "map": "alfa-romeo-junior", "versies": [{"naam": "Elettrica", "bijtelling": 192, "prijs": 33850, "km": 408}, {"naam": "Elettrica Sprint", "bijtelling": 206, "prijs": 35850, "km": 408}, {"naam": "Elettrica Ti", "bijtelling": 220, "prijs": 37850, "km": 408}, {"naam": "Elettrica Luna Rossa", "bijtelling": 240, "prijs": 40850, "km": 408}, {"naam": "Elettrica Veloce", "bijtelling": 267, "prijs": 44850, "km": 315}]}, {"naam": "Peugeot e-2008", "map": "peugeot-e-2008", "versies": [{"naam": "Style EV 54kWh 156", "bijtelling": 204, "prijs": 35515, "km": 406}, {"naam": "Business EV 54kWh 156", "bijtelling": 208, "prijs": 36215, "km": 406}, {"naam": "GT Plus EV 54kWh 156", "bijtelling": 224, "prijs": 38465, "km": 406}, {"naam": "Allure Plus EV 54kWh 156", "bijtelling": 215, "prijs": 37215, "km": 404}, {"naam": "Envy EV 54kWh 156", "bijtelling": 218, "prijs": 37565, "km": 404}]}, {"naam": "Jeep Avenger", "map": "jeep-avenger", "versies": [{"naam": "54kWh Longitude", "bijtelling": 193, "prijs": 33895, "km": 400}, {"naam": "54kWh Summit", "bijtelling": 220, "prijs": 37895, "km": 395}, {"naam": "54kWh Altitude", "bijtelling": 206, "prijs": 35895, "km": 394}, {"naam": "54kWh 85th Anniversary", "bijtelling": 216, "prijs": 37395, "km": 394}]}];
 const app = document.getElementById('app');
 const euro = n => '€ ' + n.toLocaleString('nl-NL');
-const fotos = [['voor','Voorkant'],['achter','Achterkant'],['zijkant','Zijkant'],['interieur','Interieur']];
 
-const commons = {
- "opel-grandland": {
-  "voor": [
-   "Opel Grandland Electric GS (B) – f 19072025.jpg"
-  ],
-  "achter": [
-   "2024 Vauxhall Grandland GS EV - 73kWh (213PS) Electric - Impact Copper - 02-2025, Rear.jpg",
-   "Vauxhall: zelfde model als Opel"
-  ],
-  "interieur": [
-   "Opel Grandland B MHEV Auto Zuerich 2024 DSC 6705.jpg",
-   "Interieur van de hybride versie"
-  ]
- },
- "citroen-e-c5-aircross": {
-  "voor": [
-   "Citroën ë-C5 Aircross Auto Zuerich 2025 DSC 2991.jpg",
-   "Buitenkant"
-  ]
- },
- "peugeot-e-3008": {
-  "voor": [
-   "2024 Peugeot e-3008 Allure EV - 73kWh (210PS) Electric - Obsession Blue - 06-2024, Front.jpg"
-  ],
-  "achter": [
-   "Peugeot 3008 Hybrid 136 e-DSC6 Allure (III) – h 09022025.jpg",
-   "Hybride versie"
-  ]
- },
- "leapmotor-c10": {
-  "voor": [
-   "Leapmotor C10 IAA 2023 1X7A0247.jpg"
-  ],
-  "achter": [
-   "Leapmotor C10 IAA 2023 1X7A0248.jpg"
-  ]
- },
- "jeep-compass": {
-  "voor": [
-   "Jeep Compass e (J4U) Auto Zuerich 2025 DSC 3127.jpg",
-   "Buitenkant"
-  ]
- },
- "peugeot-e-408": {
-  "voor": [
-   "Peugeot 408 Hybrid 136 e-DSC6 Allure – f 09022025.jpg",
-   "Hybride versie"
-  ],
-  "achter": [
-   "Peugeot 408 Hybrid 136 e-DSC6 Allure – h 09022025.jpg",
-   "Hybride versie"
-  ],
-  "interieur": [
-   "2023 Peugeot 408 GT PureTech e-Hybrid (Interior).jpg",
-   "Interieur van de hybride versie"
-  ]
- },
- "ds-n4": {
-  "voor": [
-   "DS 4 E-Tense IMG 7446.jpg",
-   "Eerdere DS 4, vóór de naam N°4"
-  ],
-  "achter": [
-   "DS 4 RIVOLI E-TENSE (3LA-D415G06H) rear.jpg",
-   "Eerdere DS 4, vóór de naam N°4"
-  ]
- },
- "peugeot-e-308-sw": {
-  "voor": [
-   "Peugeot 308 SW Active Pack (III) – f 08072024.jpg",
-   "Niet-elektrische versie"
-  ],
-  "achter": [
-   "Peugeot 308 SW Active Pack (III) – h 08072024.jpg",
-   "Niet-elektrische versie"
-  ]
- },
- "leapmotor-b10": {
-  "voor": [
-   "(SGP-Singapore) Showcar Leapmotor B10 No-plate 2026-01-09.jpg"
-  ],
-  "achter": [
-   "(SGP-Singapore) Showcar Leapmotor B10 No-plate rear 2026-01-09.jpg"
-  ]
- },
- "alfa-romeo-junior": {
-  "voor": [
-   "2025 Alfa Romeo Junior Electtrica Veloce.jpg",
-   "Buitenkant"
-  ]
- },
- "peugeot-e-2008": {
-  "voor": [
-   "Peugeot e-2008 Facelift Autofrühling Ulm IMG 9302.jpg",
-   "Buitenkant"
-  ],
-  "achter": [
-   "2024 Peugeot 2008 PureTech 130 Allure (Rear).jpg",
-   "Benzineversie"
-  ]
- },
- "jeep-avenger": {
-  "voor": [
-   "Jeep Avenger Elektro Summit – f 18052025.jpg"
-  ],
-  "achter": [
-   "Jeep Avenger 1X7A0818.jpg"
-  ]
- }
-};
+const fotos = {"opel-grandland": [{"f": "Opel Grandland Electric GS (B) – f 19072025.jpg", "s": "buiten", "n": ""}, {"f": "Opel Grandland Electric GS (B) – h 19072025.jpg", "s": "buiten", "n": ""}, {"f": "Opel Grandland B Electric DSC 6030.jpg", "s": "buiten", "n": ""}, {"f": "Opel Grandland B Electric DSC 6032.jpg", "s": "buiten", "n": ""}, {"f": "Opel Grandland B MHEV Auto Zuerich 2024 DSC 6705.jpg", "s": "binnen", "n": "Hybride versie, zelfde interieur"}, {"f": "Opel Grandland B MHEV Auto Zuerich 2024 DSC 6702.jpg", "s": "binnen", "n": "Hybride versie, zelfde interieur"}], "citroen-e-c5-aircross": [{"f": "Citroën ë-C5 Aircross Auto Zuerich 2025 DSC 2991.jpg", "s": "buiten", "n": ""}, {"f": "Citroën ë-C5 Aircross Auto Zuerich 2025 DSC 2992.jpg", "s": "buiten", "n": ""}, {"f": "Citroën ë-C5 Aircross Auto Zuerich 2025 DSC 3092.jpg", "s": "buiten", "n": ""}, {"f": "Citroën ë-C5 Aircross Auto Zuerich 2025 DSC 3095.jpg", "s": "buiten", "n": ""}, {"f": "Citroën ë-C5 Aircross Auto Zuerich 2025 DSC 3484.jpg", "s": "binnen", "n": ""}], "ds-n7": [{"f": "DS No 7 Auto Zuerich 2026 IMG 8715.jpg", "s": "buiten", "n": ""}, {"f": "DS No 7 Auto Zuerich 2026 IMG 8722.jpg", "s": "buiten", "n": ""}, {"f": "DS No 7 Auto Zuerich 2026 IMG 8937.jpg", "s": "buiten", "n": ""}, {"f": "DS N°7.jpg", "s": "buiten", "n": ""}, {"f": "DS No 7 Auto Zuerich 2026 IMG 8934.jpg", "s": "binnen", "n": ""}, {"f": "DS No 7 Auto Zuerich 2026 IMG 8935.jpg", "s": "binnen", "n": ""}], "peugeot-e-3008": [{"f": "2024 Peugeot e-3008 Allure EV - 73kWh (210PS) Electric - Obsession Blue - 06-2024, Front.jpg", "s": "buiten", "n": ""}, {"f": "Peugeot e-3008 Auto Zuerich 2023 1X7A1195.jpg", "s": "buiten", "n": ""}, {"f": "Peugeot e-3008 Auto Zuerich 2023 1X7A1194.jpg", "s": "buiten", "n": ""}, {"f": "Peugeot e-3008 Autofrühling Ulm IMG 9306.jpg", "s": "buiten", "n": ""}, {"f": "Peugeot e-3008 Auto Zuerich 2023 1X7A1333.jpg", "s": "binnen", "n": ""}, {"f": "Peugeot e-3008 Auto Zuerich 2023 1X7A1334.jpg", "s": "binnen", "n": ""}], "leapmotor-c10": [{"f": "Leapmotor C10 004.jpg", "s": "buiten", "n": ""}, {"f": "Leapmotor C10 005.jpg", "s": "buiten", "n": ""}, {"f": "Leapmotor C10 EV DSC 8756.jpg", "s": "buiten", "n": ""}, {"f": "Leapmotor C10 EV Auto Zuerich 2024 DSC 6845.jpg", "s": "binnen", "n": ""}, {"f": "Leapmotor C10 - 03.jpg", "s": "binnen", "n": ""}], "jeep-compass": [{"f": "Jeep Compass (J4U) IMG 5656.jpg", "s": "buiten", "n": ""}, {"f": "Jeep Compass (J4U) IMG 5660.jpg", "s": "buiten", "n": ""}, {"f": "Jeep Compass e (J4U) Auto Zuerich 2025 DSC 3121.jpg", "s": "buiten", "n": ""}, {"f": "Jeep Compass e (J4U) Auto Zuerich 2025 DSC 3532.jpg", "s": "binnen", "n": ""}, {"f": "Jeep Compass e (J4U) Auto Zuerich 2025 DSC 3531.jpg", "s": "binnen", "n": ""}], "peugeot-e-408": [{"f": "2023 - Peugeot 408 GT hybride - 03.jpg", "s": "buiten", "n": "Hybride versie"}, {"f": "Peugeot 408 (crossover) 1X7A7195.jpg", "s": "buiten", "n": ""}, {"f": "Peugeot 408 (crossover) 1X7A7194.jpg", "s": "buiten", "n": ""}, {"f": "2026 Peugeot 408 Auto Zuerich 2026 IMG 8951.jpg", "s": "buiten", "n": ""}, {"f": "2023 Peugeot 408 GT PureTech e-Hybrid (Interior).jpg", "s": "binnen", "n": "Hybride versie"}], "ds-n4": [{"f": "DS 4 EMP2 Platinum Grey (14).jpg", "s": "buiten", "n": "Heette eerder DS 4"}, {"f": "DS 4 Etoile BlueHDi '25 (1).jpg", "s": "buiten", "n": "Heette eerder DS 4"}, {"f": "DS 4 E-Tense IMG 7446.jpg", "s": "buiten", "n": "Heette eerder DS 4"}, {"f": "DS 4 E-Tense IMG 7452.jpg", "s": "buiten", "n": "Heette eerder DS 4"}, {"f": "DS 4 Etoile BlueHDi '25 (3).jpg", "s": "binnen", "n": "Heette eerder DS 4"}, {"f": "DS 4 E-Tense Auto Zuerich 2021 IMG 0227.jpg", "s": "binnen", "n": "Heette eerder DS 4"}], "peugeot-e-308-sw": [{"f": "2025 Peugeot e-308 SW Auto Zuerich 2025 DSC 3023.jpg", "s": "buiten", "n": ""}, {"f": "2025 Peugeot e-308 SW Auto Zuerich 2025 DSC 3026.jpg", "s": "buiten", "n": ""}, {"f": "2025 Peugeot e-308 Auto Zuerich 2025 DSC 3454.jpg", "s": "binnen", "n": ""}, {"f": "2025 Peugeot e-308 Auto Zuerich 2025 DSC 3455.jpg", "s": "binnen", "n": ""}], "leapmotor-b10": [{"f": "Leapmotor B10 004.jpg", "s": "buiten", "n": ""}, {"f": "Leapmotor B10 005.jpg", "s": "buiten", "n": ""}, {"f": "Leapmotor B10 Auto Zuerich 2025 DSC 3132.jpg", "s": "buiten", "n": ""}, {"f": "Leapmotor B10 Design Pro Max – h 25012026.jpg", "s": "buiten", "n": ""}, {"f": "Leapmotor B10 IAA 2025 DSC 1852.jpg", "s": "binnen", "n": ""}, {"f": "Leapmotor B10 IAA 2025 DSC 1854.jpg", "s": "binnen", "n": ""}], "alfa-romeo-junior": [{"f": "2024 Alfa Romeo Junior 3.jpg", "s": "buiten", "n": ""}, {"f": "2024 Alfa Romeo Junior 1.jpg", "s": "buiten", "n": ""}, {"f": "Alfa Romeo Junior Ibrida IMG 5120.jpg", "s": "buiten", "n": "Hybride versie"}, {"f": "Alfa Romeo Junior Leonberg 2024 IMG 1075.jpg", "s": "binnen", "n": ""}, {"f": "Alfa Romeo Junior Leonberg 2024 IMG 1124.jpg", "s": "binnen", "n": ""}, {"f": "Alfa Romeo Junior Veloce Auto Zuerich 2024 DSC 6771.jpg", "s": "binnen", "n": ""}], "peugeot-e-2008": [{"f": "Peugeot e-2008 Facelift Auto Zuerich 2023 1X7A1206.jpg", "s": "buiten", "n": ""}, {"f": "Peugeot e-2008 Facelift Auto Zuerich 2023 1X7A1210.jpg", "s": "buiten", "n": ""}, {"f": "Peugeot e-2008 Facelift Autofrühling Ulm IMG 9300.jpg", "s": "buiten", "n": ""}, {"f": "Peugeot e-2008 Facelift Autofrühling Ulm IMG 9289.jpg", "s": "buiten", "n": ""}, {"f": "2024 Peugeot 2008 PureTech 130 Allure (Interior).jpg", "s": "binnen", "n": "Benzineversie, zelfde interieur"}, {"f": "Peugeot 2008 GT (5BA-P24HN05) interior.jpg", "s": "binnen", "n": "Benzineversie, zelfde interieur"}], "jeep-avenger": [{"f": "Jeep Avenger E Longitude JJ Sun Yellow (1).jpg", "s": "buiten", "n": ""}, {"f": "Jeep Avenger E Longitude JJ Sun Yellow (2).jpg", "s": "buiten", "n": ""}, {"f": "Jeep Avenger E Longitude JJ Sun Yellow (3).jpg", "s": "buiten", "n": ""}, {"f": "Jeep Avenger E Altitude STLA Sun (3).jpg", "s": "buiten", "n": ""}, {"f": "Jeep Avenger 1X7A6669.jpg", "s": "binnen", "n": ""}]};
+const fotoUrl = f => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=1400';
+const bronUrl = f => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f);
 
-// Eerst een eigen foto uit images/, daarna de vrije foto van Wikimedia Commons
-function foto(auto, kant, label, metBron){
-  const wrap = document.createElement('div');
+function plaatje(auto, foto){
   const box = document.createElement('div');
   box.className = 'foto';
-  wrap.append(box);
-  const vrij = (commons[auto.map] || {})[kant];
-  const bronnen = ['jpg','jpeg','png','webp'].map(e => `images/${auto.map}/${kant}.${e}`);
-  if (vrij) bronnen.push('https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(vrij[0]) + '?width=1200');
-  let i = 0;
   const img = new Image();
-  img.alt = auto.naam + ' - ' + label;
-  img.onload = () => {
-    if (!metBron || !img.src.includes('commons.wikimedia.org')) return;
-    const p = document.createElement('p');
-    p.className = 'noot bron';
-    p.innerHTML = `${vrij[1] ? vrij[1] + ' · ' : ''}<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(vrij[0])}">Maker en licentie (Wikimedia Commons)</a>`;
-    wrap.append(p);
-  };
-  img.onerror = () => {
-    if (++i < bronnen.length) img.src = bronnen[i];
-    else box.innerHTML = `<span>Nog geen foto<br><small>images/${auto.map}/${kant}.jpg</small></span>`;
-  };
-  img.src = bronnen[0];
+  img.alt = auto.naam;
+  img.loading = 'lazy';
+  img.src = fotoUrl(foto.f);
   box.append(img);
-  return wrap;
+  return box;
 }
 
 let sortering = 'km-af';
@@ -232,7 +108,7 @@ function overzicht(){
           <div><small>Bijtelling</small><b>${tekst(bereik(a,'bijtelling'), euro)}</b></div>
         </div>
         <p>Vanaf ${euro(bereik(a,'prijs')[0])}</p><span class="go">Bekijk foto's en prijzen →</span></div>`;
-      link.prepend(foto(a,'voor','Voorkant'));
+      link.prepend(plaatje(a, fotos[a.map][0]));
       grid.append(link);
     });
   };
@@ -243,44 +119,42 @@ function overzicht(){
 
 function detail(a){
   document.title = a.naam + ' - Autokiezer';
-  const namen = fotos.map(f => f[1]).concat('Prijzen');
-  app.innerHTML = `<a class="terug" href="#">← Alle auto's</a><header class="hd"><h1>${a.naam}</h1><a class="knop" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:autoscout24.nl ' + a.naam)}">Zoek op AutoScout24 ↗</a></header>
-    <div class="tabs">${namen.map(n => `<button>${n}</button>`).join('')}</div>
+  const lijst = fotos[a.map];
+  app.innerHTML = `<a class="terug" href="#">← Alle auto's</a><header class="hd"><h1>${a.naam}</h1></header>
+    <div class="tabs"><button data-s="buiten">Buitenkant</button><button data-s="binnen">Interieur</button><button data-s="prijs">Prijzen</button><span class="teller"></span></div>
     <div class="swipe" tabindex="0"></div>
     <div class="nav"><button id="vorige">← Vorige</button><button id="volgende">Volgende →</button></div>`;
   const swipe = app.querySelector('.swipe');
-  fotos.forEach(([kant,label]) => {
+  lijst.forEach(f => {
     const s = document.createElement('section');
     s.className = 'slide';
-    s.innerHTML = `<h3>${label}</h3>`;
-    s.append(foto(a,kant,label,true));
-    const zoek = document.createElement('a');
-    zoek.className = 'zoek';
-    zoek.target = '_blank';
-    zoek.rel = 'noopener';
-    zoek.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(a.naam + ' ' + label.toLowerCase());
-    zoek.textContent = `Meer foto's van de ${label.toLowerCase()} bekijken ↗`;
-    s.append(zoek);
+    s.dataset.s = f.s;
+    s.innerHTML = `<h3>${f.s === 'binnen' ? 'Interieur' : 'Buitenkant'}</h3>`;
+    s.append(plaatje(a, f));
+    s.insertAdjacentHTML('beforeend', `<p class="noot bron">${f.n ? f.n + ' · ' : ''}<a target="_blank" rel="noopener" href="${bronUrl(f.f)}">Foto: Wikimedia Commons, maker en licentie</a></p>`);
     swipe.append(s);
   });
   const rijen = [...a.versies].sort((x,y) => x.prijs - y.prijs).map(v =>
     `<tr><td>${v.naam}</td><td>${euro(v.prijs)}</td><td>${euro(v.bijtelling)}</td><td>${v.km} km</td></tr>`).join('');
-  swipe.insertAdjacentHTML('beforeend', `<section class="slide"><h3>Prijzen</h3><div class="tabel"><table>
+  swipe.insertAdjacentHTML('beforeend', `<section class="slide" data-s="prijs"><h3>Prijzen</h3><div class="tabel"><table>
     <thead><tr><th>Uitvoering</th><th>Catalogusprijs</th><th>Bijtelling</th><th>Actieradius</th></tr></thead>
     <tbody>${rijen}</tbody></table><p class="noot">Bedragen volgens het eigen overzicht; wijzigingen voorbehouden.</p></div></section>`);
 
-  const tabs = [...app.querySelectorAll('.tabs button')];
+  const slides = [...swipe.children], tabs = [...app.querySelectorAll('.tabs button')];
+  const teller = app.querySelector('.teller');
   const vorige = app.querySelector('#vorige'), volgende = app.querySelector('#volgende');
   let nu = 0;
-  const toon = n => { nu = n; tabs.forEach((t,i) => t.setAttribute('aria-current', i === n));
-    vorige.disabled = n === 0; volgende.disabled = n === namen.length - 1; };
+  const toon = n => { nu = n; const s = slides[n].dataset.s;
+    tabs.forEach(t => t.setAttribute('aria-current', t.dataset.s === s));
+    teller.textContent = n < lijst.length ? `Foto ${n + 1} van ${lijst.length}` : '';
+    vorige.disabled = n === 0; volgende.disabled = n === slides.length - 1; };
   const ga = n => swipe.scrollTo({left: n * swipe.clientWidth});
   swipe.onscroll = () => toon(Math.round(swipe.scrollLeft / swipe.clientWidth));
-  tabs.forEach((t,i) => t.onclick = () => ga(i));
+  tabs.forEach(t => t.onclick = () => ga(slides.findIndex(s => s.dataset.s === t.dataset.s)));
   vorige.onclick = () => ga(nu - 1);
   volgende.onclick = () => ga(nu + 1);
   swipe.onkeydown = e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); ga(Math.min(nu + 1, namen.length - 1)); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); ga(Math.min(nu + 1, slides.length - 1)); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); ga(Math.max(nu - 1, 0)); }
   };
   toon(0);
