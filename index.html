@@ -4,40 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Autokiezer</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--tekst:#15171a;--grijs:#6b7280;--rand:#e5e7eb}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tekst)}
-main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
-h1{margin:0 0 4px;font-size:1.8rem}
-.sub{color:var(--grijs);margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.kaart{background:var(--card);border:1px solid var(--rand);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
-.kaart:hover,.kaart:focus-visible{box-shadow:0 6px 20px #0000001a}
-.kaart .info{padding:12px 16px 16px}
-.kaart h2{font-size:1.05rem;margin:0 0 4px}
-.kaart p{margin:0;color:var(--grijs);font-size:.9rem}
-.foto{aspect-ratio:3/2;background:#e9ebee;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--grijs);font-size:.85rem;padding:0;overflow:hidden}
+:root{--paper:#DDDDDD;--surface:#E5E5E5;--elev:#ECECEC;--hover:#EFEFEF;--ink:#111;--muted:rgba(17,17,17,.68);--faint:rgba(17,17,17,.14);--line:rgba(17,17,17,.22);--font:'Figtree','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.5}
+main{max-width:1260px;margin:0 auto;padding:20px clamp(18px,3.6vw,64px) 68px}
+.hd{background:var(--surface);border:1px solid var(--faint);border-radius:14px;padding:18px 24px;margin-bottom:22px}
+h1{font-family:var(--font);font-weight:600;font-size:clamp(26px,3.6vw,42px);line-height:1.1}
+.sub{color:var(--muted);font-weight:600;font-size:14px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:clamp(16px,2.2vw,26px)}
+.kaart{background:var(--surface);border:1px solid var(--faint);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column}
+.kaart:hover,.kaart:focus-visible{background:var(--elev);border-color:var(--line)}
+.info{padding:16px 20px 18px}
+.info h2{font-family:var(--font);font-weight:600;font-size:23px;line-height:1.2}
+.info p{color:var(--muted);font-size:14px;font-weight:600}
+.go{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--faint);font-size:13px;font-weight:700;color:var(--muted)}
+.foto{aspect-ratio:3/2;background:var(--elev);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;overflow:hidden}
 .foto img{width:100%;height:100%;object-fit:cover}
 .foto span{padding:12px;word-break:break-all}
-.terug{display:inline-block;margin-bottom:12px;color:inherit}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-button{font:inherit;border:1px solid var(--rand);background:var(--card);color:inherit;border-radius:8px;padding:8px 14px;cursor:pointer}
-button[aria-current=true]{background:var(--tekst);color:#fff;border-color:var(--tekst)}
+.terug,.knop,.zoek,button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--elev);border:1px solid var(--line);border-radius:8px;padding:9px 16px;text-decoration:none;cursor:pointer;display:inline-block}
+.terug:hover,.knop:hover,.zoek:hover,button:hover{background:var(--hover)}
+.terug{margin-bottom:14px}
+.knop{margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--faint);border-radius:12px;padding:6px;margin-bottom:18px}
+.tabs button{border:0;background:none}
+.tabs button[aria-current=true]{background:var(--ink);color:var(--paper)}
 button:disabled{opacity:.35;cursor:default}
-.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;background:var(--card);border:1px solid var(--rand)}
+.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;background:var(--surface);border:1px solid var(--faint);max-width:900px}
 .swipe::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
-.slide h3{margin:0;padding:12px 16px}
-.nav{display:flex;justify-content:space-between;margin-top:12px}
-.tabel{overflow-x:auto;padding:0 16px 16px}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{padding:8px 6px;border-bottom:1px solid var(--rand);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal}
-th{color:var(--grijs);font-weight:600}
-@media(max-width:560px){.tabel{padding:0 8px 12px}table{font-size:.78rem}th,td{padding:7px 3px;white-space:normal}td:not(:first-child){white-space:nowrap}th{font-size:.7rem}}
-.bron{margin:0;padding:8px 16px}
-.noot{color:var(--grijs);font-size:.8rem}
+.slide h3{font-family:var(--font);font-weight:600;font-size:23px;padding:12px 20px}
+.zoek{display:block;margin:12px 16px 16px;text-align:center}
+.nav{display:flex;justify-content:space-between;margin-top:12px;max-width:900px}
+.tabel{padding:0 16px 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--faint);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td:not(:first-child){white-space:nowrap}
+th{color:var(--muted);font-size:13px}.filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px;font-weight:600;font-size:14px}
+select{font:inherit;color:var(--ink);background:var(--elev);border:1px solid var(--line);border-radius:8px;padding:9px 12px;max-width:100%}
+.cijfers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}
+.cijfers div{background:var(--elev);border-radius:8px;padding:8px 10px}
+.cijfers small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.cijfers b{font-size:16px}
+.noot{color:var(--muted);font-size:13px;padding-top:8px}
+.bron{padding:8px 16px 0}
+.bron a{color:inherit}
+@media(max-width:560px){.tabel{padding:0 8px 12px}table{font-size:13px}th,td{padding:7px 3px}th{font-size:11px}}
 </style>
 </head>
 <body>
@@ -187,26 +201,50 @@ function foto(auto, kant, label, metBron){
   return wrap;
 }
 
+let sortering = 'km-af';
+const bereik = (a, veld) => { const w = a.versies.map(v => v[veld]); return [Math.min(...w), Math.max(...w)]; };
+const tekst = ([laag, hoog], f) => laag === hoog ? f(laag) : `${f(laag)} – ${f(hoog)}`;
+
 function overzicht(){
   document.title = 'Autokiezer';
-  app.innerHTML = '<h1>Autokiezer</h1><p class="sub">Kies een model om de foto\'s en prijzen te bekijken.</p><div class="grid"></div>';
-  const grid = app.querySelector('.grid');
-  autos.forEach(a => {
-    const link = document.createElement('a');
-    link.className = 'kaart';
-    link.href = '#' + a.map;
-    const min = Math.min(...a.versies.map(v => v.prijs));
-    const km = Math.max(...a.versies.map(v => v.km));
-    link.innerHTML = `<div class="info"><h2>${a.naam}</h2><p>Vanaf ${euro(min)}</p><p>Tot ${km} km actieradius</p></div>`;
-    link.prepend(foto(a,'voor','Voorkant'));
-    grid.append(link);
-  });
+  app.innerHTML = `<header class="hd"><h1>Autokiezer</h1><p class="sub">Kies een model om de foto's en prijzen te bekijken.</p></header>
+    <label class="filter">Sorteren op <select>
+      <option value="km-af">Actieradius: hoog naar laag</option>
+      <option value="km-op">Actieradius: laag naar hoog</option>
+      <option value="bijtelling-af">Bijtelling: hoog naar laag</option>
+      <option value="bijtelling-op">Bijtelling: laag naar hoog</option>
+      <option value="prijs-af">Prijs: hoog naar laag</option>
+      <option value="prijs-op">Prijs: laag naar hoog</option>
+    </select></label><div class="grid"></div>`;
+  const grid = app.querySelector('.grid'), keuze = app.querySelector('select');
+  const vul = () => {
+    const [veld, richting] = sortering.split('-');
+    // hoog naar laag kijkt naar de hoogste uitvoering, laag naar hoog naar de laagste
+    const waarde = a => bereik(a, veld)[richting === 'af' ? 1 : 0];
+    grid.innerHTML = '';
+    [...autos].sort((x,y) => richting === 'af' ? waarde(y) - waarde(x) : waarde(x) - waarde(y)).forEach(a => {
+      const link = document.createElement('a');
+      link.className = 'kaart';
+      link.href = '#' + a.map;
+      link.innerHTML = `<div class="info"><h2>${a.naam}</h2>
+        <div class="cijfers">
+          <div><small>Actieradius</small><b>${tekst(bereik(a,'km'), n => n)} km</b></div>
+          <div><small>Bijtelling</small><b>${tekst(bereik(a,'bijtelling'), euro)}</b></div>
+        </div>
+        <p>Vanaf ${euro(bereik(a,'prijs')[0])}</p><span class="go">Bekijk foto's en prijzen →</span></div>`;
+      link.prepend(foto(a,'voor','Voorkant'));
+      grid.append(link);
+    });
+  };
+  keuze.value = sortering;
+  keuze.onchange = () => { sortering = keuze.value; vul(); };
+  vul();
 }
 
 function detail(a){
   document.title = a.naam + ' - Autokiezer';
   const namen = fotos.map(f => f[1]).concat('Prijzen');
-  app.innerHTML = `<a class="terug" href="#">← Alle auto's</a><h1>${a.naam}</h1>
+  app.innerHTML = `<a class="terug" href="#">← Alle auto's</a><header class="hd"><h1>${a.naam}</h1><a class="knop" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:autoscout24.nl ' + a.naam)}">Zoek op AutoScout24 ↗</a></header>
     <div class="tabs">${namen.map(n => `<button>${n}</button>`).join('')}</div>
     <div class="swipe" tabindex="0"></div>
     <div class="nav"><button id="vorige">← Vorige</button><button id="volgende">Volgende →</button></div>`;
@@ -216,6 +254,13 @@ function detail(a){
     s.className = 'slide';
     s.innerHTML = `<h3>${label}</h3>`;
     s.append(foto(a,kant,label,true));
+    const zoek = document.createElement('a');
+    zoek.className = 'zoek';
+    zoek.target = '_blank';
+    zoek.rel = 'noopener';
+    zoek.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(a.naam + ' ' + label.toLowerCase());
+    zoek.textContent = `Meer foto's van de ${label.toLowerCase()} bekijken ↗`;
+    s.append(zoek);
     swipe.append(s);
   });
   const rijen = [...a.versies].sort((x,y) => x.prijs - y.prijs).map(v =>
@@ -229,7 +274,7 @@ function detail(a){
   let nu = 0;
   const toon = n => { nu = n; tabs.forEach((t,i) => t.setAttribute('aria-current', i === n));
     vorige.disabled = n === 0; volgende.disabled = n === namen.length - 1; };
-  const ga = n => swipe.scrollTo({left: n * swipe.clientWidth, behavior:'smooth'});
+  const ga = n => swipe.scrollTo({left: n * swipe.clientWidth});
   swipe.onscroll = () => toon(Math.round(swipe.scrollLeft / swipe.clientWidth));
   tabs.forEach((t,i) => t.onclick = () => ga(i));
   vorige.onclick = () => ga(nu - 1);
